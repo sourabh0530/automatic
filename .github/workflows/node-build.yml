@@ -1,24 +1,26 @@
 name: node-module-app
 
 on:
- push:
-  branch:
-   - main
+  push:
+    branches:
+      - main
 
 jobs:
- build:
-  runs-on: ubuntu-latest
-  
+  build:
+    runs-on: ubuntu-latest
 
-  steps:
-   - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-   - uses: actions/setup-node@v4
-     with:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      node-version: 20
+      - name: Install Dependencies
+        run: npm install
 
-   - run: npm install
+      - name: Start Application
+        run: npm start
 
-   - run: npm start
-   
+      - name: Build Docker Image
+        run: docker build -t ci-cd-demo .
